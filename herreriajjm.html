@@ -218,14 +218,14 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
 @media (max-width:480px){.navlink{display:none}}
 @media (max-width:900px){
   #s1 .wrap{grid-template-columns:1fr;align-content:end;padding-top:0;padding-bottom:96px;min-height:100dvh}
-  #s1 .anchor{order:-1;height:46dvh;margin-top:84px}
+  #s1 .anchor{order:-1;height:44dvh;margin-top:112px}
   #s1 p{margin:18px 0 26px}
   .hint{display:none}
   #s2 .wrap{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:end;padding-bottom:84px}
   #s2 .anchor{order:-1;height:50dvh;align-self:start;margin-top:70px}
   .steps{min-height:220px}
   #s3{height:100dvh;min-height:0}
-  #s3 .wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding-top:76px;padding-bottom:0;padding-left:0;padding-right:0}
+  #s3 .wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding-top:112px;padding-bottom:0;padding-left:0;padding-right:0}
   #s3 .left{padding:0 var(--gut);height:36dvh}
   #s3 .left>p{display:none}
   #s3 h2{font-size:1.05rem}
@@ -254,15 +254,121 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
   .badge{left:8px;top:8px;padding:6px 9px;font-size:.74rem}
   .proj{grid-template-columns:1fr}
 }
+
+/* ---------- JJM v2 ---------- */
+.topbar{position:fixed;inset:0 0 auto;z-index:11;height:34px;display:flex;align-items:center;justify-content:center;gap:22px;background:var(--brasa);color:var(--tinta);font:600 .84rem/1 "Work Sans";white-space:nowrap;overflow:hidden;padding:0 var(--gut)}
+.topbar span{display:inline-flex;align-items:center;gap:8px}
+.topbar svg{width:15px;height:15px;flex:none}
+.topbar .sep{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+.nav{top:34px}
+@media (max-width:700px){.topbar .t2,.topbar i:nth-of-type(2){display:none}.topbar{gap:14px;font-size:.78rem}}
+@media (max-width:440px){.topbar .t3,.topbar i:nth-of-type(1){display:none}}
+.nav{transition:background-color .3s ease,color .4s ease}
+.nav.sc{background:rgba(18,18,18,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.light .nav.sc{background:rgba(236,236,232,.86)}
+@media (min-width:901px){#s3 .wrap{padding-top:124px}}
+.plazo{display:inline-flex;align-items:center;gap:10px;margin:-14px 0 30px;padding:9px 16px 9px 10px;border-radius:999px;background:rgba(238,237,233,.08);box-shadow:inset 0 0 0 1px rgba(238,237,233,.14);font-size:.94rem;color:var(--hueso)}
+.plazo i{width:26px;height:26px;border-radius:50%;background:var(--brasa);display:grid;place-items:center;color:var(--tinta)}
+.plazo i svg{width:15px;height:15px}
+.plazo b{font-weight:700}
+@media (max-width:900px){.plazo{margin:-8px 0 22px;font-size:.86rem}}
+
+/* aviso de medida */
+.rw{position:relative}
+.lim{position:absolute;top:2px;width:2px;height:24px;border-radius:1px;background:var(--brasa);pointer-events:none;transform:translateX(-1px)}
+.lim::after{content:attr(data-t);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:700 .68rem/1 "Work Sans";color:var(--brasa);white-space:nowrap}
+.limnote{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff;font-size:.86rem;line-height:1.4;color:var(--gris);box-shadow:inset 0 0 0 1.5px #e0dfda;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
+.limnote svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--brasa)}
+.limnote b{color:var(--tinta)}
+.limnote.on{background:var(--brasa);color:var(--tinta);box-shadow:none}
+.limnote.on svg{color:var(--tinta)}
+
+/* envío */
+.envio{display:grid;gap:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cp input{width:100%;height:48px;border-radius:14px;border:1.5px solid #d6d6d1;background:#fff;padding:0 14px;font-size:1rem;letter-spacing:.04em}
+.cp input:focus{outline:none;border-color:var(--tinta)}
+.cp button{height:48px;border:0;border-radius:14px;padding:0 16px;background:var(--tinta);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform 160ms var(--ease)}
+.cp button:active{transform:scale(.97)}
+.envres{border-radius:14px;background:#fff;padding:12px 14px;font-size:.88rem;line-height:1.45;color:var(--gris)}
+.envres strong{display:block;color:var(--tinta);font-size:1rem;font-variant-numeric:tabular-nums}
+.envres em{font-style:normal;color:var(--brasa);font-weight:700}
+.envres.ok{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.ticket .envl{display:block;margin-top:3px;color:var(--tinta);font-weight:600}
+
+/* catálogo */
+#cat .item .ph{background:linear-gradient(180deg,#e9e8e4,#d9d8d3)}
+#cat .item .ph img{object-fit:contain;padding:6px}
+#cat .item .ph img.foto{object-fit:cover;padding:0}
+.ph .v3d{position:absolute;right:12px;bottom:12px;font:600 .74rem/1 "Work Sans";color:var(--gris);background:rgba(255,255,255,.8);padding:6px 9px;border-radius:999px}
+.ph .load{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;color:var(--gris)}
+.item .eta{font-size:.84rem;color:var(--gris);margin:6px 0 0;display:flex;align-items:center;gap:6px}
+.item .eta svg{width:14px;height:14px;color:var(--brasa)}
+.item .pr small{font-size:.86rem;color:var(--gris);font-weight:500}
+.item .pr .cons{font:700 1.05rem/1.2 "Work Sans";letter-spacing:0}
+
+/* videos */
+#vid{background:var(--acero);padding:clamp(96px,13vh,150px) 0 clamp(80px,10vh,120px)}
+#vid .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+#vid h2{font-size:clamp(1.3rem,2.6vw,2.3rem);max-width:20ch}
+#vid .head p{color:var(--hueso2);max-width:38ch;margin:0}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vc{margin:0}
+.vc .fr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--acero2)}
+.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc .fr.ig{aspect-ratio:4/5;background:#000}
+.vc iframe{position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 240px);border:0;background:#000}
+.vc .snd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(18,18,18,.6);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.vc .snd svg{width:18px;height:18px}
+.vc figcaption{padding:14px 2px 0}
+.vc figcaption b{display:block;font:600 1.05rem/1.3 "Work Sans";color:var(--hueso)}
+.vc figcaption span{font-size:.9rem;color:var(--hueso2)}
+/* modal de video */
+dialog.vd{border:0;padding:0;background:transparent;max-width:min(400px,92vw);width:100%;overflow:visible}
+dialog.vd::backdrop{background:rgba(8,8,8,.82);backdrop-filter:blur(4px)}
+dialog.vd .box{background:#fff;border-radius:18px;overflow:hidden}
+dialog.vd iframe{display:block;width:100%;height:min(720px,80vh);border:0}
+dialog.vd .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--hueso);color:var(--tinta);font:700 1.3rem/1 "Work Sans";cursor:pointer}
+
+/* instagram desplegable */
+#ig{background:var(--hueso);color:var(--tinta);padding:0 0 clamp(72px,10vh,110px)}
+.igbar{display:flex;align-items:center;gap:16px;width:100%;border:0;background:#fff;border-radius:22px;padding:16px 18px;cursor:pointer;text-align:left;box-shadow:0 20px 50px -40px rgba(23,25,27,.5);transition:box-shadow .25s ease}
+.igbar .av{width:56px;height:56px;border-radius:50%;flex:none;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.igbar .av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--acero);color:#fff;font:700 .78rem/1 "Antonio";letter-spacing:.06em;border:2px solid #fff}
+.igbar .tx{flex:1;min-width:0}
+.igbar .tx b{display:block;font-size:1.05rem}
+.igbar .tx small{color:var(--gris);font-size:.88rem}
+.igbar .tg{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;padding:12px 16px;border-radius:999px;background:var(--tinta);color:#fff;white-space:nowrap}
+.igbar .tg svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+#ig[data-open] .igbar .tg svg{transform:rotate(180deg)}
+.igpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+#ig[data-open] .igpanel{grid-template-rows:1fr}
+.igpanel>div{overflow:hidden}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:16px}
+.iggrid iframe{width:100%;height:560px;border:0;border-radius:16px;background:#fff}
+.igmore{display:flex;justify-content:center;padding:20px 0 4px}
+@media (max-width:900px){
+  .vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut)*-1);padding:0 var(--gut)}
+  .vids::-webkit-scrollbar{display:none}
+  .vc{scroll-snap-align:start}
+  .iggrid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .igbar{padding:12px}.igbar .av{width:46px;height:46px}.igbar .tg{padding:10px 12px;font-size:.84rem}
+  .igbar .tg .lg{display:none}
+}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="cotas" aria-hidden="true"><span class="cota" id="cL"></span><span class="cota" id="cW"></span><span class="cota" id="cH"></span></div>
 
+<div class="topbar" role="note">
+  <span class="t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Fabricación en aprox. <b>5 días hábiles</b></span></span><i class="sep"></i>
+  <span class="t2">Envíos a todo el país</span><i class="sep"></i>
+  <span class="t3">Retiro sin cargo en Ituzaingó</span>
+</div>
 <header class="nav">
   <a class="logo" href="#s1"><b>JJM</b><span>Herrería</span></a>
-  <div class="navr"><a class="pill pill--brasa" href="#s3">Diseñá el tuyo</a></div>
+  <div class="navr"><a class="navlink" href="#cat">Catálogo</a><a class="navlink" href="#vid">Trabajos</a><a class="pill pill--brasa" href="#s3">Diseñá el tuyo</a></div>
 </header>
 
 <main>
@@ -270,8 +376,9 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
   <div class="wrap">
     <div class="ui">
       <h1><span><i>Hierro</i></span><span><i>y mobiliario</i></span><span><i>a medida</i></span></h1>
-      <p class="rv">Fabricamos productos de hierro y muebles a medida en Ituzaingó, Buenos Aires.</p>
-      <div class="ctas rv"><a class="pill pill--brasa" href="#s3">Diseñá el tuyo en 3D</a><a class="pill pill--line" href="#s2">Cómo se hace</a></div>
+      <p class="rv">Parrillas, escaleras, muebles y exhibidores de hierro, hechos a medida en nuestro taller de Ituzaingó.</p>
+      <div class="plazo rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>Tu pedido listo en <b>aprox. 5 días hábiles</b></span></div>
+      <div class="ctas rv"><a class="pill pill--brasa" href="#s3">Diseñá el tuyo en 3D</a><a class="pill pill--line" href="#cat">Ver catálogo</a></div>
       
     </div>
     <div class="anchor" data-anchor="s1"></div>
@@ -285,7 +392,7 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
       <div class="steps" aria-live="polite">
         <div class="step on"><small>1 de 3</small><h2>Primero, el hierro</h2><p>Caño estructural cortado, soldado y escuadrado en el taller. Antes de la madera está la precisión.</p></div>
         <div class="step"><small>2 de 3</small><h2>Después, la madera</h2><p>Tapa maciza en listones, lijada y terminada con el tono que elijas.</p></div>
-        <div class="step"><small>3 de 3</small><h2>Hecho para durar</h2><p>Sale del taller armado y probado, y lo llevamos a cualquier punto del país.</p></div>
+        <div class="step"><small>3 de 3</small><h2>Hecho para durar</h2><p>En aprox. 5 días hábiles sale del taller armado y probado. Lo retirás en Ituzaingó o te lo enviamos.</p></div>
       </div>
       <div class="anchor" data-anchor="s2"></div>
     </div>
@@ -306,16 +413,21 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
       <div class="scroll">
         <div><h4>Mueble</h4><div class="seg" id="tipo"></div></div>
         <div id="baseBox"><h4>Base</h4><div class="seg" id="base"></div></div>
-        <div><h4>Medidas</h4><div class="range" id="medidas"></div></div>
+        <div><h4>Medidas</h4><div class="range" id="medidas"></div>
+          <p class="limnote" id="limNote" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span id="limTxt"></span></p></div>
         <div id="banqBox"><h4>Banquetas</h4><div class="qty"><span>Mismo diseño que la barra</span><div><button type="button" data-d="-1" aria-label="Una banqueta menos">−</button><b id="banq">4</b><button type="button" data-d="1" aria-label="Una banqueta más">+</button></div></div></div>
         <div id="estBox"><h4>Estantes</h4><div class="qty"><span>Repartidos parejo</span><div><button type="button" data-e="-1" aria-label="Un estante menos">−</button><b id="est">5</b><button type="button" data-e="1" aria-label="Un estante más">+</button></div></div></div>
         <div><h4>Madera</h4><div class="sw" id="madera"></div></div>
         <div><h4>Tono</h4><div class="sw" id="tono"></div></div>
         <div><h4>Hierro</h4><div class="sw" id="hierro"></div></div>
-        <div class="field"><h4>¿Dónde lo entregamos?</h4><input id="zona" placeholder="Barrio o ciudad" aria-label="Barrio o ciudad de entrega"></div>
+        <div class="envio"><h4>Entrega</h4>
+          <div class="seg" id="modo" style="grid-template-columns:1fr 1fr"><button type="button" data-v="envio" aria-pressed="true">Envío</button><button type="button" data-v="retiro" aria-pressed="false">Retiro en taller</button></div>
+          <form class="cp" id="cpForm"><input id="cp" inputmode="text" autocomplete="postal-code" maxlength="8" placeholder="Tu código postal" aria-label="Código postal"><button type="submit">Calcular</button></form>
+          <div class="envres" id="envRes" aria-live="polite">Poné tu código postal y te mostramos cuánto sale el envío.</div>
+        </div>
       </div>
       <div class="foot">
-        <div class="ticket"><small id="sum">Barra de 1,40 × 0,60 m</small><strong id="tot">$ 0</strong></div>
+        <div class="ticket"><small><span id="sum">Barra de 1,40 × 0,60 m</span><span class="envl" id="envL">Listo en aprox. 5 días hábiles</span></small><strong id="tot">$ 0</strong></div>
         <a class="pill" id="go" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg><span>Pedir <span class="lg">presupuesto </span>por WhatsApp</span></a>
         <p class="note">Precio estimado. El presupuesto final te lo confirmamos por WhatsApp.</p>
       </div>
@@ -323,16 +435,54 @@ footer{background:var(--acero);color:var(--hueso2);padding:26px var(--gut);displ
   </div>
 </section>
 
+<section id="cat">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="rv">Catálogo</h2><p class="rv">Lo que más sale del taller. Todo se hace a tu medida y queda listo en aprox. 5 días hábiles.</p></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar catálogo"></div>
+    <div class="grid" id="grid"></div>
+    <p class="catnote">¿Buscás otra cosa? <a href="#" id="goCat" target="_blank" rel="noopener">Escribinos y lo hacemos a medida</a></p>
+  </div>
+</section>
+
+<section id="vid">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Del taller a tu casa</h2>
+      <p class="rv">Trabajos recién salidos del taller de Ituzaingó.</p>
+    </div>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<section id="ig">
+  <div class="wrap">
+    <button type="button" class="igbar" id="igBtn" aria-expanded="false" aria-controls="igPanel">
+      <span class="av"><span>JJM</span></span>
+      <span class="tx"><b>@herreriajjm</b><small>13,6 mil seguidores · trabajos nuevos todas las semanas</small></span>
+      <span class="tg"><span><span class="lg">Ver nuestro </span>Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="igpanel" id="igPanel"><div>
+      <div class="iggrid" id="igGrid"></div>
+      <div class="igmore"><a class="pill pill--dark" href="https://www.instagram.com/herreriajjm/" target="_blank" rel="noopener">Seguinos en Instagram</a></div>
+    </div></div>
+  </div>
+</section>
+
+<dialog class="vd" id="vd"><button class="x" type="button" aria-label="Cerrar video">×</button><div class="box"><iframe title="Video de Herrería JJM" allow="autoplay; encrypted-media" loading="lazy"></iframe></div></dialog>
+
 <section id="s5">
   <div class="wrap">
     <div>
-      <h2 class="rv">Contanos qué mueble te falta</h2>
+      <h2 class="rv">Contanos qué necesitás</h2>
       <p class="rv">Mandanos las medidas y una foto del lugar. Te respondemos con el diseño y el presupuesto, sin costo.</p>
       <div class="ctas rv"><a class="pill pill--dark" id="go3" href="https://wa.me/5491163036754" target="_blank" rel="noopener">Escribinos al 11 6303 6754</a></div>
     </div>
     <ul class="rv">
       <li>Taller<span>Ituzaingó, Buenos Aires</span></li>
-      <li>Entregas<span>Hacé tu pedido</span></li>
+      <li>Fabricación<span>Aprox. 5 días hábiles</span></li>
+      <li>Entregas<span>Envíos a todo el país o retiro en el taller</span></li>
       <li>Diseños<span>Personalizados, a medida</span></li>
       <li>Presupuesto<span>Sin costo</span></li>
     </ul>
@@ -359,19 +509,42 @@ window.VH={
   tonos:[{id:'nat',n:'Natural'},{id:'miel',n:'Miel'},{id:'nog',n:'Nogal'}],
   hierros:[{id:'negro',n:'Negro mate',c:'#1e1f21'},{id:'grafito',n:'Grafito',c:'#55595e'},{id:'blanco',n:'Blanco',c:'#e7e6e2'}],
   woodHex:{euc:{nat:'#c98a55',miel:'#b56c2f',nog:'#6b3d22'},pino:{nat:'#dcb06a',miel:'#c98c3c',nog:'#77492b'}},
+  /* Catálogo: cuando lleguen las fotos, poner foto:'img/nombre.jpg' y reemplaza la vista 3D.
+     p: precio "desde" (null = a medida, se consulta). config: se puede personalizar en el diseñador. */
   catalogo:[
-    {id:'barra',cat:'barras',n:'Barra con 4 banquetas',img:'barra',med:'1,40 × 0,60 m, alto 1,05 m',mat:'Eucaliptus clear y hierro negro',p:29900,antes:32700,preset:{tipo:'barra',base:'recta',L:140,W:60,H:105,banq:4,madera:'euc',tono:'nat',hierro:'negro'}},
-    {id:'comedor',cat:'mesas',n:'Mesa de comedor',img:'comedor',med:'1,60 × 0,90 m, alto 0,76 m',mat:'Eucaliptus clear, base de marco',p:26500,preset:{tipo:'mesa',base:'marco',L:160,W:90,H:76,madera:'euc',tono:'nat',hierro:'negro'}},
-    {id:'maciza',cat:'mesas',n:'Mesa maciza',img:'mesau',med:'1,40 × 0,80 m, alto 0,76 m',mat:'Tapa de listones, base recta',p:21800,preset:{tipo:'mesa',base:'recta',L:140,W:80,H:76,madera:'euc',tono:'miel',hierro:'negro'}},
-    {id:'vitrina',cat:'guardado',n:'Vitrina de 2 puertas',img:'vitrina',med:'1,00 × 0,40 m, alto 1,80 m',mat:'Puertas de vidrio y frentes de madera',p:34900},
-    {id:'cristalero',cat:'guardado',n:'Cristalero de 3 puertas',img:'cristalero',med:'1,60 × 0,45 m, alto 1,90 m',mat:'Vidrio arriba, frentes de pino abajo',p:46500,antes:49900},
-    {id:'abierto',cat:'guardado',n:'Mueble abierto',img:'abierto',med:'1,80 × 0,45 m, alto 1,90 m',mat:'Barral, estantes y cajonera',p:27000,preset:{tipo:'est',L:180,W:45,H:190,est:4,madera:'pino',tono:'nog',hierro:'negro'}}
+    {id:'parrilla',cat:'parrillas',n:'Parrilla moderna con fogonero',med:'1,00 × 0,55 m',mat:'Fogonero desmontable, mesada rebatible y ladrillos refractarios',p:null,reel:'De0J8VzuWLA',m3d:{tipo:'parrilla',L:100,W:55,H:92,madera:'euc',tono:'nat',hierro:'negro'}},
+    {id:'barra',cat:'muebles',n:'Barra con 3 banquetas',med:'1,50 × 0,55 m, alto 1,05 m',mat:'Eucaliptus y hierro negro',config:true,m3d:{tipo:'barra',base:'recta',L:150,W:55,H:105,banq:3,madera:'euc',tono:'nat',hierro:'negro'}},
+    {id:'escalera',cat:'herreria',n:'Escalera recta',med:'A la medida de tu casa',mat:'Zancas de hierro y escalones de madera',p:null,reel:'DgL2RecAChw',m3d:{tipo:'escalera',L:240,W:85,H:200,madera:'euc',tono:'miel',hierro:'negro'}},
+    {id:'comedor',cat:'muebles',n:'Mesa de comedor con base en X',med:'1,80 × 0,90 m, alto 0,76 m',mat:'Tapa maciza y base de hierro',config:true,m3d:{tipo:'mesa',base:'x',L:180,W:90,H:76,madera:'euc',tono:'miel',hierro:'negro'}},
+    {id:'tender',cat:'herreria',n:'Tender para balcón',med:'1,20 × 0,55 m',mat:'Hierro con pintura para exterior',p:null,reel:'DfGLvFHgcku',m3d:{tipo:'tender',L:120,W:55,H:100,madera:'euc',tono:'nat',hierro:'negro'}},
+    {id:'biombo',cat:'comercios',n:'Biombo exhibidor',med:'3 paneles, alto 1,80 m',mat:'Barrales y estante, para locales de ropa',p:null,reel:'DeF6Oxog0g_',m3d:{tipo:'biombo',L:150,W:40,H:180,madera:'pino',tono:'nat',hierro:'negro'}},
+    {id:'est',cat:'muebles',n:'Estantería industrial',med:'1,20 × 0,40 m, alto 1,90 m',mat:'5 estantes de madera',config:true,m3d:{tipo:'est',L:120,W:40,H:190,est:5,madera:'pino',tono:'nog',hierro:'negro'}},
+    {id:'rack',cat:'muebles',n:'Rack bajo',med:'1,60 × 0,40 m, alto 0,60 m',mat:'Para TV o recibidor',config:true,reel:'DfnqcI_gYMr',m3d:{tipo:'est',L:160,W:40,H:60,est:3,madera:'euc',tono:'nog',hierro:'negro'}}
   ],
-  cats:[{id:'todos',n:'Todos'},{id:'ofertas',n:'Ofertas'},{id:'mesas',n:'Mesas'},{id:'barras',n:'Barras'},{id:'guardado',n:'Guardado'}],
+  cats:[{id:'todos',n:'Todos'},{id:'muebles',n:'Muebles'},{id:'parrillas',n:'Parrillas'},{id:'herreria',n:'Herrería'},{id:'comercios',n:'Comercios'}],
+  /* Envío: valores de ejemplo, los define JJM. r = rango [desde, hasta] en pesos. */
+  envio:{
+    largo:160, alto:200, adicional:15000,
+    zonas:{
+      oeste:{n:'Zona Oeste (Ituzaingó, Castelar, Morón, Merlo…)',r:[12000,18000]},
+      amba:{n:'CABA y Gran Buenos Aires',r:[20000,30000]},
+      lp:{n:'La Plata y alrededores',r:[32000,45000]},
+      int:{n:'Interior del país, por transporte',r:[45000,80000]}
+    }
+  },
+  plazo:'aprox. 5 días hábiles',
+  /* Videos: archivo en vid/<f>.mp4 (se reproduce solo). Si no está, se muestra el reel de Instagram. */
+  reels:[
+    {id:'DgL2RecAChw',f:'escalera',t:'La escalera',d:'Zancas de hierro y escalones de madera'},
+    {id:'Deu54aPO7AS',f:'parrilla',t:'Parrilla moderna',d:'Fogonero desmontable y mesada rebatible'},
+    {id:'DeF6Oxog0g_',f:'biombos',t:'Biombos exhibidores',d:'Para locales de ropa y calzado'},
+    {id:'DfGLvFHgcku',f:'tender',t:'Tender para balcón',d:'A la medida de tu baranda'}
+  ],
+  igPosts:['DgGSHb1Asc3','DfnqcI_gYMr','De0J8VzuWLA','DfGLvFHgcku','DeaRT3-An9R','DeSr-nIASe4'],
   S:{tipo:'barra',base:'recta',L:150,W:55,H:105,banq:3,est:5,madera:'euc',tono:'nat',hierro:'negro'}
 };
 (function(){
-  const V=window.VH,S=V.S,$=q=>document.querySelector(q),fmt=n=>'$ '+n.toLocaleString('es-UY');
+  const V=window.VH,S=V.S,$=q=>document.querySelector(q),fmt=n=>'$ '+n.toLocaleString('es-AR');
   const m=cm=>(cm/100).toFixed(2).replace('.',',')+' m';
   const T=()=>V.tipos.find(t=>t.id===S.tipo);
   const calm=document.documentElement.classList.contains('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -387,7 +560,8 @@ window.VH={
   function sw(el,items,cur,col,on){el.innerHTML=items.map(i=>`<button type="button" data-v="${i.id}" aria-pressed="${i.id===cur}"><i style="background:${col(i)}"></i>${i.n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset.v))}
   function sliders(){
     const t=T();$('#medidas').innerHTML=['L','W','H'].map(k=>{const [a,b]=t.dims[k];const lab=k==='W'&&S.tipo==='est'?'Profundidad':V.dimN[k];
-      return `<label><span>${lab}<b id="v${k}">${m(S[k])}</b></span><input type="range" min="${a}" max="${b}" step="5" value="${S[k]}" data-k="${k}" aria-label="${lab} en centímetros"></label>`}).join('');
+      const lv=k==='L'?V.envio.largo:k==='H'?V.envio.alto:0,lim=lv>a&&lv<b?`<i class="lim" data-t="+ envío" style="left:calc(12px + (100% - 24px) * ${(lv-a)/(b-a)})"></i>`:'';
+      return `<label><span>${lab}<b id="v${k}">${m(S[k])}</b></span><span class="rw">${lim}<input type="range" min="${a}" max="${b}" step="5" value="${S[k]}" data-k="${k}" aria-label="${lab} en centímetros"></span></label>`}).join('');
     $('#medidas').querySelectorAll('input').forEach(i=>{fill(i);i.oninput=()=>{S[i.dataset.k]=+i.value;fill(i);$('#v'+i.dataset.k).textContent=m(S[i.dataset.k]);update(true)}});
   }
   const fill=i=>i.style.setProperty('--v',((i.value-i.min)/(i.max-i.min)*100)+'%');
@@ -409,29 +583,105 @@ window.VH={
     if(S.tipo==='est')return `${t.full} de ${m(S.L)} × ${m(S.W)}, alto ${m(S.H)}, ${S.est} estantes`;
     return `${t.full} de ${m(S.L)} × ${m(S.W)}, alto ${m(S.H)}${S.tipo==='barra'&&S.banq?`, ${S.banq} banqueta${S.banq>1?'s':''}`:''}`;
   }
+  /* ---------- envío ---------- */
+  const E=V.envio;let modo='envio',cpZona=null,cpTxt='';
+  const grande=()=>S.L>E.largo||S.H>E.alto;
+  function zonaDeCP(raw){
+    const v=raw.trim().toUpperCase(),d=(v.match(/\d{4}/)||[])[0];if(!d)return null;const n=+d,let1=/^[A-Z]/.test(v)?v[0]:'';
+    if(let1==='C'||(n>=1000&&n<=1499))return 'amba';
+    if((n>=1702&&n<=1759)||[1684,1686,1688].includes(n))return 'oeste';
+    if(n>=1600&&n<=1899)return 'amba';
+    if(n>=1900&&n<=1999)return 'lp';
+    if(n>=1000&&n<=9999)return 'int';
+    return null;
+  }
+  const rango=r=>fmt(r[0])+' – '+fmt(r[1]);
+  function envio(){
+    const g=grande(),ad=g?E.adicional:0;
+    $('#limTxt').innerHTML=g?`Tu mueble pasa de ${m(E.largo)} de largo o ${m(E.alto)} de alto: el envío lleva un <b>adicional de ${fmt(E.adicional)}</b>.`
+      :`Hasta <b>${m(E.largo)} de largo</b> y <b>${m(E.alto)} de alto</b> el envío es estándar. Más grande, tiene un adicional de ${fmt(E.adicional)}.`;
+    $('#limNote').classList.toggle('on',g&&modo==='envio');
+    const res=$('#envRes');$('#cpForm').classList.toggle('hide',modo==='retiro');
+    if(modo==='retiro'){res.className='envres ok';res.innerHTML=`<strong>Retiro en el taller: sin cargo</strong>Ituzaingó, Buenos Aires. Te avisamos cuando esté listo (${V.plazo}).`;$('#envL').textContent='Retiro sin cargo · listo en '+V.plazo;return {txt:'Retiro en el taller (Ituzaingó)'}}
+    if(!cpTxt){res.className='envres';res.innerHTML='Poné tu código postal y te mostramos cuánto sale el envío.';$('#envL').textContent='Listo en '+V.plazo;return null}
+    if(!cpZona){res.className='envres';res.innerHTML='No reconocemos ese código postal. Probá con los 4 números (por ejemplo 1714).';$('#envL').textContent='Listo en '+V.plazo;return null}
+    const z=E.zonas[cpZona],r=[z.r[0]+ad,z.r[1]+ad];
+    res.className='envres ok';
+    res.innerHTML=`<strong>Envío: ${rango(r)}</strong>${z.n}${g?`<br><em>Incluye ${fmt(E.adicional)} por medida grande.</em>`:''}${cpZona==='int'?'<br>Te confirmamos el valor exacto del transporte por WhatsApp.':''}`;
+    $('#envL').textContent='+ envío '+rango(r);
+    return {txt:`Envío a CP ${cpTxt} (${z.n.split(' (')[0]}): ${rango(r)}`};
+  }
+  $('#modo').querySelectorAll('button').forEach(b=>b.onclick=()=>{modo=b.dataset.v;$('#modo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));update(true)});
+  $('#cpForm').onsubmit=e=>{e.preventDefault();cpTxt=$('#cp').value.trim();cpZona=zonaDeCP(cpTxt);update(true)};
+  $('#cp').oninput=()=>{const v=$('#cp').value.trim();if(/\d{4}/.test(v)){cpTxt=v;cpZona=zonaDeCP(v);update(true)}};
+
   function update(fromSlider){
     $('#banq').textContent=S.banq;$('#est').textContent=S.est;
     $('#sum').textContent=summary();tween($('#tot'),price());
-    const t=T(),mad=V.maderas.find(x=>x.id===S.madera).n.toLowerCase(),ton=V.tonos.find(x=>x.id===S.tono).n.toLowerCase(),hie=V.hierros.find(x=>x.id===S.hierro).n.toLowerCase(),zona=$('#zona').value.trim();
+    const env=envio();
+    const t=T(),mad=V.maderas.find(x=>x.id===S.madera).n.toLowerCase(),ton=V.tonos.find(x=>x.id===S.tono).n.toLowerCase(),hie=V.hierros.find(x=>x.id===S.hierro).n.toLowerCase();
     const l=['Hola JJM! Quiero presupuesto para:',`• ${t.full} de ${m(S.L)} × ${m(S.W)}, alto ${m(S.H)}`];
     if(t.bases)l.push(`• Base ${V.baseN[S.base].toLowerCase()} en hierro ${hie}`);else l.push(`• Estructura en hierro ${hie}, ${S.est} estantes`);
     l.push(`• Madera: ${mad}, tono ${ton}`);
     if(S.tipo==='barra'&&S.banq)l.push(`• ${S.banq} banqueta${S.banq>1?'s':''} al tono`);
-    if(zona)l.push(`• Entrega en ${zona}`);
+    if(env)l.push('• '+env.txt);
     l.push(`Precio estimado en la web: ${fmt(price())}`);
     $('#go').href=V.wa?'https://wa.me/'+V.wa+'?text='+encodeURIComponent(l.join('\n')):'https://ig.me/m/herreriajjm';
     window.mueble3d&&window.mueble3d(fromSlider);
   }
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.banq=Math.max(0,Math.min(6,S.banq+ +b.dataset.d));update(false)});
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.est=Math.max(3,Math.min(7,S.est+ +b.dataset.e));update(false)});
-  $('#zona').oninput=()=>update(true);
-  if(V.wa)document.getElementById('go3').href='https://wa.me/'+V.wa+'?text='+encodeURIComponent('Hola JJM! Quiero consultar por un mueble a medida.');
+  const waL=t=>'https://wa.me/'+V.wa+'?text='+encodeURIComponent(t);
+  document.getElementById('go3').href=waL('Hola JJM! Quiero consultar por un trabajo a medida.');
+  document.getElementById('goCat').href=waL('Hola JJM! Busco algo que no está en el catálogo:');
+
+  /* ---------- catálogo ---------- */
+  const priceOf=pre=>{const bk={...S};Object.assign(S,pre);const p=price();Object.assign(S,bk);return p};
+  const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const counts=V.cats.map(c=>c.id==='todos'?V.catalogo.length:V.catalogo.filter(i=>i.cat===c.id).length);
+  $('#chips').innerHTML=V.cats.map((c,i)=>`<button type="button" data-c="${c.id}" aria-pressed="${i===0}">${c.n}<span>${counts[i]}</span></button>`).join('');
+  $('#grid').innerHTML=V.catalogo.map(it=>{
+    const pr=it.config?`<small>desde</small><b>${fmt(priceOf(it.m3d))}</b>`:`<span class="cons">Precio a medida</span>`;
+    const a1=it.config?`<button type="button" class="pill pill--soft" data-cfg="${it.id}">Personalizar</button>`:it.reel?`<button type="button" class="pill pill--soft" data-reel="${it.reel}">Ver video</button>`:'';
+    const a2=`<a class="pill pill--dark" target="_blank" rel="noopener" href="${waL(`Hola JJM! Me interesa: ${it.n} (${it.med}). ¿Me pasan presupuesto?`)}">Pedir</a>`;
+    return `<article class="item" data-cat="${it.cat}"><div class="ph">${it.foto?`<img class="foto" src="${it.foto}" alt="${it.n}" loading="lazy">`:`<img data-th="${it.id}" alt="${it.n}, vista 3D" hidden><span class="load">Cargando vista 3D…</span><span class="v3d">Vista 3D</span>`}</div>
+      <div class="info"><h3>${it.n}</h3><p class="med">${it.med}</p><p class="mat">${it.mat}</p><p class="eta">${clock}Listo en ${V.plazo}</p>
+      <div class="pr">${pr}</div><div class="acts">${a1?a1:''}${a2}</div></div></article>`}).join('');
+  $('#grid').querySelectorAll('.acts').forEach(a=>{if(a.children.length===1)a.style.gridTemplateColumns='1fr'});
+  $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#grid').querySelectorAll('.item').forEach(it=>it.hidden=!(b.dataset.c==='todos'||it.dataset.cat===b.dataset.c))};
+  $('#grid').addEventListener('click',e=>{const c=e.target.closest('[data-cfg]');if(!c)return;const it=V.catalogo.find(x=>x.id===c.dataset.cfg);
+    Object.assign(S,it.m3d);render();document.getElementById('s3').scrollIntoView({behavior:calm?'auto':'smooth'})});
+  window.setThumb=(id,url)=>document.querySelectorAll(`img[data-th="${id}"]`).forEach(i=>{i.src=url;i.hidden=false;i.parentNode.querySelector('.load')?.remove()});
+
+  /* ---------- videos ---------- */
+  const mute='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>',loud='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  $('#vids').innerHTML=V.reels.map(r=>`<figure class="vc"><div class="fr"><video src="herreriajjm-vid/${r.f}.mp4" poster="herreriajjm-vid/${r.f}.jpg" muted loop playsinline preload="metadata" data-ig="${r.id}" aria-label="${r.t}"></video><button type="button" class="snd" aria-label="Activar sonido">${mute}</button></div><figcaption><b>${r.t}</b><span>${r.d}</span></figcaption></figure>`).join('');
+  const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35}):null;
+  $('#vids').querySelectorAll('video').forEach(v=>{
+    v.addEventListener('error',()=>{const f=document.createElement('iframe');f.src=`https://www.instagram.com/reel/${v.dataset.ig}/embed/`;f.title=v.getAttribute('aria-label');f.loading='lazy';f.setAttribute('scrolling','no');v.parentNode.querySelector('.snd').remove();v.parentNode.classList.add('ig');vio&&vio.unobserve(v);v.replaceWith(f)},{once:true});
+    vio?vio.observe(v):v.play().catch(()=>{});
+    v.parentNode.querySelector('.snd').onclick=e=>{const btn=e.currentTarget,on=v.muted;
+      $('#vids').querySelectorAll('video').forEach(o=>{o.muted=true;const x=o.parentNode.querySelector('.snd');if(x){x.innerHTML=mute;x.setAttribute('aria-label','Activar sonido')}});
+      if(on){v.muted=false;v.play().catch(()=>{});btn.innerHTML=loud;btn.setAttribute('aria-label','Silenciar')}};
+  });
+  const dlg=$('#vd'),ifr=dlg.querySelector('iframe');
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-reel]');if(!b)return;ifr.src=`https://www.instagram.com/reel/${b.dataset.reel}/embed/`;dlg.showModal()});
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>ifr.src='about:blank');
+
+  /* ---------- instagram desplegable ---------- */
+  const igS=$('#ig');
+  $('#igBtn').onclick=()=>{const open=!igS.hasAttribute('data-open');igS.toggleAttribute('data-open',open);$('#igBtn').setAttribute('aria-expanded',open);
+    const g=$('#igGrid');if(open&&!g.children.length)g.innerHTML=V.igPosts.map(id=>`<iframe src="https://www.instagram.com/reel/${id}/embed/" title="Publicación de @herreriajjm" loading="lazy" allowtransparency="true"></iframe>`).join('')};
   // aparición
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
     document.querySelectorAll('.rv,.mosaic figure,.proj').forEach((el,i)=>{if(el.tagName==='FIGURE')el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)})}
   // tema del nav
-  const light=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.classList.toggle('light',e.target.id==='s3'||e.target.id==='s5'||e.target.id==='cat')}),{rootMargin:'-30px 0px -90% 0px'});
+  const light=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.classList.toggle('light',e.target.id==='s3'||e.target.id==='s5'||e.target.id==='cat'||e.target.id==='ig')}),{rootMargin:'-30px 0px -90% 0px'});
   document.querySelectorAll('main section').forEach(s=>light.observe(s));
+  const navE=document.querySelector('.nav');addEventListener('scroll',()=>navE.classList.toggle('sc',scrollY>40),{passive:true});
   render();
 })();
 </script>
@@ -523,7 +773,8 @@ function build(){
   if(M){spinG.remove(M.g);M.g.traverse(o=>{if(o.isMesh&&o.geometry&&!Object.values(geoCache).includes(o.geometry))o.geometry.dispose()})}
   const L=S.L/100,W=S.W/100,H=S.H/100,g=new THREE.Group(),frame=[],woodG=new THREE.Group(),stoolG=new THREE.Group();
   const t=.04, i=.03;
-  if(S.tipo==='est'){
+  if(EXTRA[S.tipo]){ EXTRA[S.tipo](g,frame,woodG,L,W,H); }
+  else if(S.tipo==='est'){
     const x=L/2-t/2,z=W/2-t/2;
     [[-x,-z],[x,-z],[-x,z],[x,z]].forEach(([a,b])=>tube(frame,[a,0,b],[a,H,b],t));
     const n=S.est;
@@ -588,6 +839,61 @@ function build(){
   spinG.add(g);
   M={g,frame,wood:woodG,stools:stoolG,cot,L,W,H,shadow:sh,glow:gl};
 }
+/* ---------- otros productos del taller (para el catálogo) ---------- */
+const brickM=new THREE.MeshStandardMaterial({color:0xa4532f,roughness:.9});
+const meshM=new THREE.MeshStandardMaterial({color:0x2a2b2d,metalness:.5,roughness:.6});
+function plate(par,w,h,d,x,y,z,mat=ironM){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);par.add(o);return o}
+function boxEdges(arr,x0,y0,z0,x1,y1,z1,t){
+  const P=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+  P.forEach(([x,z])=>tube(arr,[x,y0,z],[x,y1,z],t));
+  [y0,y1].forEach(y=>{tube(arr,[x0,y,z0],[x1,y,z0],t);tube(arr,[x0,y,z1],[x1,y,z1],t);tube(arr,[x0,y,z0],[x0,y,z1],t);tube(arr,[x1,y,z0],[x1,y,z1],t)});
+}
+const EXTRA={
+  parrilla(g,frame,woodG,L,W,H){
+    const h0=.62,x=L/2-.03,z=W/2-.03,s=new THREE.Group();g.add(s);
+    [[-x,-z],[x,-z],[-x,z],[x,z]].forEach(([a,b])=>tube(frame,[a,0,b],[a,h0,b],.04));
+    [-z,z].forEach(b=>tube(frame,[-x,.2,b],[x,.2,b],.035)); [-x,x].forEach(a=>tube(frame,[a,.2,-z],[a,.2,z],.035));
+    const sh=slab(L-.1,.025,W-.1,[.8,.4]); sh.position.y=.235; woodG.add(sh);
+    plate(s,L,.012,W,0,h0,0); plate(s,L,.28,.012,0,h0+.14,W/2); plate(s,L,.28,.012,0,h0+.14,-W/2); plate(s,.012,.28,W,L/2,h0+.14,0); plate(s,.012,.28,W,-L/2,h0+.14,0);
+    plate(s,L-.03,.035,W-.03,0,h0+.024,0,brickM);
+    for(let k=0;k<15;k++){const xx=-L/2+.05+k*(L-.1)/14; tube(frame,[xx,h0+.2,-W/2+.02],[xx,h0+.2,W/2-.02],.01)}
+    const lid=new THREE.Group(); lid.position.set(0,h0+.28,-W/2); lid.rotation.x=-.32; s.add(lid);
+    plate(lid,L,.42,.012,0,.21,0); plate(lid,.012,.42,.14,L/2,.21,.07); plate(lid,.012,.42,.14,-L/2,.21,.07);
+    const fx=-L/2-.2; boxEdges(frame,fx-.15,h0,-.15,fx+.15,h0+.32,.15,.02); plate(s,.3,.012,.3,fx,h0+.01,0,meshM);
+    for(let k=0;k<5;k++){const zz=-.12+k*.06; tube(frame,[fx-.15,h0+.08,zz],[fx-.15,h0+.3,zz],.008)}
+    tube(frame,[fx-.15,0,-.15],[fx-.15,h0,-.15],.03); tube(frame,[fx-.15,0,.15],[fx-.15,h0,.15],.03);
+    const ms=slab(.36,.03,W,[.4,.5]); ms.position.set(L/2+.19,h0+.26,0); woodG.add(ms);
+    [-W/2+.05,W/2-.05].forEach(b=>tube(frame,[L/2,h0+.05,b],[L/2+.32,h0+.245,b],.02));
+  },
+  escalera(g,frame,woodG,L,W,H){
+    const n=11,rise=H/n,run=L/n;
+    [-W/2,W/2].forEach(b=>tube(frame,[-L/2,.09,b],[L/2,H+.09,b],.2,.02));
+    for(let k=1;k<=n;k++){const st=slab(run+.05,.045,W-.02,[.5,.6]); st.position.set(-L/2+k*run-run/2,k*rise+.02,0); woodG.add(st)}
+    const zr=W/2+.03,hr=.9;
+    for(let k=1;k<=n;k+=3){const xx=-L/2+k*run-run/2; tube(frame,[xx,k*rise+.05,zr],[xx,k*rise+hr,zr],.025)}
+    tube(frame,[-L/2+run/2,rise+hr,zr],[-L/2+(n-.5)*run,n*rise+hr,zr],.04);
+  },
+  tender(g,frame,woodG,L,W,H){
+    const x=L/2,z=W/2;
+    [[-x,-z],[x,-z],[-x,z],[x,z]].forEach(([a,b])=>tube(frame,[a,0,b],[a,H,b],.03));
+    [-z,z].forEach(b=>{tube(frame,[-x,H,b],[x,H,b],.03);tube(frame,[-x,.12,b],[x,.12,b],.025)});
+    [-x,x].forEach(a=>{tube(frame,[a,H,-z],[a,H,z],.03);tube(frame,[a,.12,-z],[a,.12,z],.025)});
+    for(let k=1;k<8;k++){const zz=-z+k*W/8; tube(frame,[-x,H,zz],[x,H,zz],.009)}
+  },
+  biombo(g,frame,woodG,L,W,H){
+    const pw=.56;
+    const a=.5,x0=-1.5*pw*Math.cos(a);
+    [0,1,2].forEach(k=>{
+      const p=new THREE.Group(),arr=[]; p.position.set(x0+(k+.5)*pw*Math.cos(a),0,0); p.rotation.y=k%2?-a:a; g.add(p);
+      [-pw/2,pw/2].forEach(a=>tube(arr,[a,0,0],[a,H,0],.035));
+      [.08,H].forEach(y=>tube(arr,[-pw/2,y,0],[pw/2,y,0],.035));
+      [.62,1.12,1.55].forEach(y=>tube(arr,[-pw/2,y,0],[pw/2,y,0],.016));
+      [-pw/2,pw/2].forEach(a=>tube(arr,[a,0,-.15],[a,0,.15],.03));
+      p.add(...arr);
+      const sh=slab(pw-.04,.025,.26,[.4,.3]); sh.position.set(0,.9,.0); p.add(sh);
+    });
+  }
+};
 function stool(x,z,h){
   const g=new THREE.Group(), s=.34, t=.028, e=s/2-t/2, th=.045, arr=[];
   [[-e,-e],[e,-e],[-e,e],[e,e]].forEach(([a,b])=>tube(arr,[a,0,b],[a,h-th,b],t));
@@ -730,6 +1036,35 @@ function frame(){
   }else cotaEls.forEach(e=>e.style.opacity=0);
   requestAnimationFrame(frame);
 }
+
+/* ---------- fotos 3D para el catálogo y el antes/después ---------- */
+function snap(pre,{w=640,h=544,onlyIron=false,rotY=-.62,pad=1}={}){
+  const bk={...S}; Object.assign(S,pre); build(); drawWood();
+  ironM.color.set(V.hierros.find(x=>x.id===S.hierro).c);
+  root.position.set(0,0,0); root.scale.setScalar(1); root.rotation.set(0,0,0); root.visible=true; spinG.rotation.y=rotY;
+  M.frame.forEach(f=>{f.visible=true;f.scale.y=f.userData.len});
+  M.wood.position.y=0; M.wood.visible=!onlyIron; M.stools.visible=!onlyIron;
+  M.stools.children.forEach(c=>{c.position.copy(c.userData.home);c.scale.setScalar(1);c.visible=true});
+  M.g.traverse(o=>{if(onlyIron&&o.isMesh&&o.material===brickM)o.visible=false});
+  M.cot.visible=false; torch.visible=false; sparks.points.visible=false; glows.forEach(x=>x.visible=false);
+  shadowM.opacity=.9; floorGlowM.opacity=0; key.intensity=2.3; amb.intensity=.6; rim.intensity=1.2;
+  root.updateMatrixWorld(true);
+  const box=new THREE.Box3(); M.g.children.forEach(c=>{if(c!==M.shadow&&c!==M.glow&&c!==M.cot)box.expandByObject(c)});
+  const c=box.getCenter(new THREE.Vector3()), r=box.getSize(new THREE.Vector3()).length()/2;
+  const dir=new THREE.Vector3(0,.34,1).normalize(), d=r/Math.sin(FOV*Math.PI/360)*.82*pad;
+  camera.aspect=w/h; camera.updateProjectionMatrix(); camera.position.copy(c).addScaledVector(dir,d); camera.lookAt(c);
+  renderer.setSize(w,h,false); renderer.render(scene,camera);
+  const url=renderer.domElement.toDataURL('image/webp',.9);
+  Object.assign(S,bk); sparks.points.visible=true; M.g.traverse(o=>{if(o.isMesh)o.visible=true});
+  return url;
+}
+function makeThumbs(){
+  try{
+    V.catalogo.forEach(it=>{if(!it.foto&&it.m3d)window.setThumb(it.id,snap(it.m3d,{rotY:it.m3d.tipo==='escalera'?.42:-.62}))});
+  }catch(e){console.warn('thumbs',e)}
+  window.__k=null; size(); camera.position.copy(CAM); camera.lookAt(LOOK); camera.updateMatrixWorld(); window.mueble3d(true);
+}
+makeThumbs();
 frame();
 </script>
 </body>
