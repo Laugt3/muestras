@@ -101,6 +101,10 @@ section{position:relative}
 .range label{display:grid;gap:8px;font-size:.92rem;color:var(--gris)}
 .range label span{display:flex;justify-content:space-between}
 .range label b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.dim{display:grid;gap:8px;font-size:.92rem;color:var(--gris)}
+.dim>span{display:flex;justify-content:space-between}
+.dim b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.dim .seg button{padding:9px 6px;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--tinta) var(--v,50%),#c6c6c1 var(--v,50%))}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#c6c6c1}
@@ -294,6 +298,11 @@ body.light .nav.sc{background:rgba(236,236,232,.86)}
 .envres strong{display:block;color:var(--tinta);font-size:1rem;font-variant-numeric:tabular-nums}
 .envres em{font-style:normal;color:var(--brasa);font-weight:700}
 .envres.ok{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.envres .vc{display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brasa)}
+.envres .vcrow{display:flex;justify-content:space-between;gap:10px;margin-top:6px;color:var(--tinta);font-variant-numeric:tabular-nums}
+.envres .vcrow span{color:var(--gris)}
+.envres small{display:block;margin-top:8px;font-size:.8rem;line-height:1.4}
+.envres a{color:var(--tinta);font-weight:700}
 .ticket .envl{display:block;margin-top:3px;color:var(--tinta);font-weight:600}
 
 /* catálogo */
@@ -482,7 +491,7 @@ dialog.vd .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-r
     <ul class="rv">
       <li>Taller<span>Ituzaingó, Buenos Aires</span></li>
       <li>Fabricación<span>Aprox. 5 días hábiles</span></li>
-      <li>Entregas<span>Envíos a todo el país o retiro en el taller</span></li>
+      <li>Entregas<span>Envíos a todo el país por Vía Cargo o retiro en el taller</span></li>
       <li>Diseños<span>Personalizados, a medida</span></li>
       <li>Presupuesto<span>Sin costo</span></li>
     </ul>
@@ -499,12 +508,13 @@ if(new URLSearchParams(location.search).has('shot'))document.documentElement.cla
 window.VH={
   wa:'5491163036754',
   tipos:[
-    {id:'mesa',n:'Mesa',full:'Mesa de comedor',dims:{L:[120,260,160],W:[70,110,90],H:[72,80,76]},bases:['recta','marco','x'],base:'marco'},
-    {id:'barra',n:'Barra',full:'Barra',dims:{L:[100,200,140],W:[45,75,60],H:[95,110,105]},bases:['recta','marco','x'],base:'recta'},
-    {id:'est',n:'Estantería',full:'Estantería',dims:{L:[80,200,120],W:[30,50,40],H:[150,220,190]}}
+    /* Medidas de molde (cm): JJM trabaja con moldes de 40, 60 y 80. Para sumar otra medida, agregarla a la lista. def = la que arranca elegida. */
+    {id:'mesa',n:'Mesa',full:'Mesa',dims:{L:[40,60,80],W:[40,60,80],H:[40,60,80]},def:{L:80,W:60,H:80},bases:['recta','marco','x'],base:'marco'},
+    {id:'barra',n:'Barra',full:'Barra',dims:{L:[40,60,80],W:[40,60,80],H:[40,60,80]},def:{L:80,W:40,H:80},bases:['recta','marco','x'],base:'recta'},
+    {id:'est',n:'Estantería',full:'Estantería',dims:{L:[40,60,80],W:[40,60,80],H:[40,60,80]},def:{L:80,W:40,H:80}}
   ],
   baseN:{recta:'Recta',marco:'Marco',x:'En X'},
-  dimN:{L:'Largo',W:'Ancho',H:'Alto'},
+  dimN:{L:'Largo',W:'Profundidad',H:'Alto'},
   maderas:[{id:'euc',n:'Eucaliptus clear'},{id:'pino',n:'Pino'}],
   tonos:[{id:'nat',n:'Natural'},{id:'miel',n:'Miel'},{id:'nog',n:'Nogal'}],
   hierros:[{id:'negro',n:'Negro mate',c:'#1e1f21'},{id:'grafito',n:'Grafito',c:'#55595e'},{id:'blanco',n:'Blanco',c:'#e7e6e2'}],
@@ -522,18 +532,32 @@ window.VH={
     {id:'rack',cat:'muebles',n:'Rack bajo',med:'1,60 × 0,40 m, alto 0,60 m',mat:'Para TV o recibidor',config:true,reel:'DfnqcI_gYMr',m3d:{tipo:'est',L:160,W:40,H:60,est:3,madera:'euc',tono:'nog',hierro:'negro'}}
   ],
   cats:[{id:'todos',n:'Todos'},{id:'muebles',n:'Muebles'},{id:'parrillas',n:'Parrillas'},{id:'herreria',n:'Herrería'},{id:'comercios',n:'Comercios'}],
-  /* Envío: valores de ejemplo, los define JJM. r = rango [desde, hasta] en pesos. */
+  /* Envío: valores de ejemplo, los define JJM. r = rango [desde, hasta] en pesos.
+     zonas = flete propio de JJM. El resto del país sale por Vía Cargo (ver viacargo). */
   envio:{
     largo:160, alto:200, adicional:15000,
     zonas:{
       oeste:{n:'Zona Oeste (Ituzaingó, Castelar, Morón, Merlo…)',r:[12000,18000]},
       amba:{n:'CABA y Gran Buenos Aires',r:[20000,30000]},
-      lp:{n:'La Plata y alrededores',r:[32000,45000]},
-      int:{n:'Interior del país, por transporte',r:[45000,80000]}
+      lp:{n:'La Plata y alrededores',r:[32000,45000]}
+    },
+    /* Vía Cargo: tarifas REALES cotizadas en formularios.viacargo.com.ar el 28/11/2026, origen Ituzaingó (1714),
+       despacho en agencia → entrega en agencia. Para muebles cobra por volumen (el peso real no cambia el precio).
+       vols = volumen del bulto embalado en m³; p = precio en miles de pesos para cada volumen. Se interpola.
+       domicilio = lo que suma la entrega a domicilio (fijo en todas las zonas). Actualizar cuando Vía Cargo cambie tarifas. */
+    viacargo:{
+      fecha:'28/11/2026', embalaje:6, margen:.05, domicilio:26000,
+      vols:[.097,.2,.287,.34,.488,.636],
+      zonas:{
+        t1:{n:'Centro, Litoral sur y provincia de Buenos Aires',p:[41,80,107,123,153,173]},
+        t2:{n:'Cuyo, NEA y Santiago del Estero',p:[45,87,117,134,167,189]},
+        t3:{n:'NOA, Formosa y Patagonia norte',p:[50,102,139,161,203,230]},
+        t4:{n:'Patagonia sur (Bariloche, Chubut, Santa Cruz)',p:[59,129,177,206,260,296]}
+      }
     }
   },
   plazo:'aprox. 5 días hábiles',
-  /* Videos: archivo en vid/<f>.mp4 (se reproduce solo). Si no está, se muestra el reel de Instagram. */
+  /* Videos: archivo en herreriajjm-vid/<f>.mp4 (se reproduce solo). Si no está, se muestra el reel de Instagram. */
   reels:[
     {id:'DgL2RecAChw',f:'escalera',t:'La escalera',d:'Zancas de hierro y escalones de madera'},
     {id:'Deu54aPO7AS',f:'parrilla',t:'Parrilla moderna',d:'Fogonero desmontable y mesada rebatible'},
@@ -541,12 +565,14 @@ window.VH={
     {id:'DfGLvFHgcku',f:'tender',t:'Tender para balcón',d:'A la medida de tu baranda'}
   ],
   igPosts:['DgGSHb1Asc3','DfnqcI_gYMr','De0J8VzuWLA','DfGLvFHgcku','DeaRT3-An9R','DeSr-nIASe4'],
-  S:{tipo:'barra',base:'recta',L:150,W:55,H:105,banq:3,est:5,madera:'euc',tono:'nat',hierro:'negro'}
+  S:{tipo:'barra',base:'recta',L:80,W:40,H:80,banq:3,est:5,madera:'euc',tono:'nat',hierro:'negro'}
 };
 (function(){
   const V=window.VH,S=V.S,$=q=>document.querySelector(q),fmt=n=>'$ '+n.toLocaleString('es-AR');
   const m=cm=>(cm/100).toFixed(2).replace('.',',')+' m';
   const T=()=>V.tipos.find(t=>t.id===S.tipo);
+  const maxBanq=()=>2*Math.max(1,Math.floor(S.L/38));   /* entran de los dos lados según el largo */
+  const maxEst=()=>Math.max(2,Math.floor(S.H/20));       /* 40 cm → 2, 60 → 3, 80 → 4 */
   const calm=document.documentElement.classList.contains('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   function price(){
     const L=S.L/100,W=S.W/100,H=S.H/100,k=S.madera==='pino'?.88:1;let p;
@@ -559,15 +585,14 @@ window.VH={
   function seg(el,items,cur,on){el.innerHTML=items.map(i=>`<button type="button" data-v="${i.id}" aria-pressed="${i.id===cur}">${i.n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset.v))}
   function sw(el,items,cur,col,on){el.innerHTML=items.map(i=>`<button type="button" data-v="${i.id}" aria-pressed="${i.id===cur}"><i style="background:${col(i)}"></i>${i.n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset.v))}
   function sliders(){
-    const t=T();$('#medidas').innerHTML=['L','W','H'].map(k=>{const [a,b]=t.dims[k];const lab=k==='W'&&S.tipo==='est'?'Profundidad':V.dimN[k];
-      const lv=k==='L'?V.envio.largo:k==='H'?V.envio.alto:0,lim=lv>a&&lv<b?`<i class="lim" data-t="+ envío" style="left:calc(12px + (100% - 24px) * ${(lv-a)/(b-a)})"></i>`:'';
-      return `<label><span>${lab}<b id="v${k}">${m(S[k])}</b></span><span class="rw">${lim}<input type="range" min="${a}" max="${b}" step="5" value="${S[k]}" data-k="${k}" aria-label="${lab} en centímetros"></span></label>`}).join('');
-    $('#medidas').querySelectorAll('input').forEach(i=>{fill(i);i.oninput=()=>{S[i.dataset.k]=+i.value;fill(i);$('#v'+i.dataset.k).textContent=m(S[i.dataset.k]);update(true)}});
+    const t=T();$('#medidas').innerHTML=['L','W','H'].map(k=>{const lab=V.dimN[k],ops=t.dims[k];
+      return `<div class="dim" role="group" aria-label="${lab}"><span>${lab}<b id="v${k}">${m(S[k])}</b></span><div class="seg" style="grid-template-columns:repeat(${ops.length},1fr)">${ops.map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${v===S[k]}">${v} cm</button>`).join('')}</div></div>`}).join('');
+    $('#medidas').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=+b.dataset.v;
+      $('#medidas').querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#v'+k).textContent=m(S[k]);update(true)});
   }
-  const fill=i=>i.style.setProperty('--v',((i.value-i.min)/(i.max-i.min)*100)+'%');
   function render(){
     const t=T();
-    seg($('#tipo'),V.tipos,S.tipo,v=>{S.tipo=v;const n=T();['L','W','H'].forEach(k=>S[k]=n.dims[k][2]);if(n.base)S.base=n.base;render()});
+    seg($('#tipo'),V.tipos,S.tipo,v=>{S.tipo=v;const n=T();['L','W','H'].forEach(k=>S[k]=n.def[k]);if(n.base)S.base=n.base;render()});
     $('#baseBox').classList.toggle('hide',!t.bases);
     if(t.bases)seg($('#base'),t.bases.map(b=>({id:b,n:V.baseN[b]})),S.base,v=>{S.base=v;render()});
     $('#banqBox').classList.toggle('hide',S.tipo!=='barra');
@@ -592,22 +617,50 @@ window.VH={
     if((n>=1702&&n<=1759)||[1684,1686,1688].includes(n))return 'oeste';
     if(n>=1600&&n<=1899)return 'amba';
     if(n>=1900&&n<=1999)return 'lp';
-    if(n>=1000&&n<=9999)return 'int';
-    return null;
+    if(n<1000)return null;
+    return 'vc:'+zonaVC(n);
+  }
+  /* Escalones de Vía Cargo según lo cotizado (CP → t1…t4; tf = Tierra del Fuego, Vía Cargo no llega) */
+  function zonaVC(n){
+    const R=[[1000,3299,'t1'],[3300,3599,'t2'],[3600,3699,'t3'],[3700,3999,'t2'],[4000,4199,'t3'],[4200,4399,'t2'],[4400,4999,'t3'],
+      [5000,5399,'t1'],[5400,5799,'t2'],[5800,7999,'t1'],[8000,8199,'t1'],[8200,8399,'t3'],[8400,8499,'t4'],[8500,8999,'t3'],[9000,9409,'t4'],[9410,9499,'tf'],[9500,9999,'t4']];
+    return (R.find(([a,b])=>n>=a&&n<=b)||[0,0,'t1'])[2];
+  }
+  const VC=E.viacargo;
+  const tarifa=(z,vol)=>{const v=VC.vols,p=VC.zonas[z].p;if(vol<=v[0])return p[0]*1000;
+    for(let i=1;i<v.length;i++)if(vol<=v[i])return (p[i-1]+(p[i]-p[i-1])*(vol-v[i-1])/(v[i]-v[i-1]))*1000;
+    return (p.at(-1)+(p.at(-1)-p.at(-2))*(vol-v.at(-1))/(v.at(-1)-v.at(-2)))*1000};
+  function bultos(){const e=VC.embalaje,b=[[S.L+e,S.W+e,S.H+e]];
+    if(S.tipo==='barra')for(let i=0;i<S.banq;i++)b.push([40,40,Math.round(Math.max(26,Math.min(75,S.H*.68)))+e]);   /* cada banqueta va en su caja */
+    return b}
+  function viaCargo(z){
+    const bs=bultos(),p=bs.reduce((s,[a,b,c])=>s+tarifa(z,a*b*c/1e6),0),rd=x=>Math.round(x/500)*500;
+    const suc=[rd(p*(1-VC.margen)),rd(p*(1+VC.margen))],extra=VC.domicilio*bs.length;
+    return {R:VC.zonas[z],n:bs.length,suc,dom:suc.map(x=>x+extra)};
   }
   const rango=r=>fmt(r[0])+' – '+fmt(r[1]);
   function envio(){
     const g=grande(),ad=g?E.adicional:0;
     $('#limTxt').innerHTML=g?`Tu mueble pasa de ${m(E.largo)} de largo o ${m(E.alto)} de alto: el envío lleva un <b>adicional de ${fmt(E.adicional)}</b>.`
-      :`Hasta <b>${m(E.largo)} de largo</b> y <b>${m(E.alto)} de alto</b> el envío es estándar. Más grande, tiene un adicional de ${fmt(E.adicional)}.`;
+      :`Trabajamos con <b>moldes de 40, 60 y 80 cm</b>. ¿Necesitás otra medida? Pedila por WhatsApp y te la cotizamos.`;
     $('#limNote').classList.toggle('on',g&&modo==='envio');
     const res=$('#envRes');$('#cpForm').classList.toggle('hide',modo==='retiro');
     if(modo==='retiro'){res.className='envres ok';res.innerHTML=`<strong>Retiro en el taller: sin cargo</strong>Ituzaingó, Buenos Aires. Te avisamos cuando esté listo (${V.plazo}).`;$('#envL').textContent='Retiro sin cargo · listo en '+V.plazo;return {txt:'Retiro en el taller (Ituzaingó)'}}
     if(!cpTxt){res.className='envres';res.innerHTML='Poné tu código postal y te mostramos cuánto sale el envío.';$('#envL').textContent='Listo en '+V.plazo;return null}
     if(!cpZona){res.className='envres';res.innerHTML='No reconocemos ese código postal. Probá con los 4 números (por ejemplo 1714).';$('#envL').textContent='Listo en '+V.plazo;return null}
+    if(cpZona.startsWith('vc:')){
+      const z=cpZona.slice(3);
+      if(z==='tf'){res.className='envres';res.innerHTML='<strong>Tierra del Fuego</strong>Vía Cargo no llega. Escribinos y te cotizamos otro transporte.';$('#envL').textContent='Listo en '+V.plazo;return {txt:`Envío a CP ${cpTxt} (Tierra del Fuego): a cotizar`}}
+      const v=viaCargo(z);res.className='envres ok';
+      res.innerHTML=`<span class="vc">Envío por Vía Cargo</span><strong>${rango(v.suc)}</strong>Retirás en la sucursal de Vía Cargo de tu ciudad
+        <div class="vcrow"><span>Si lo querés a domicilio</span>${rango(v.dom)}</div>
+        <small>Según tarifas de Vía Cargo al ${VC.fecha}, para tu medida embalada${v.n>1?` (${v.n} bultos: el mueble y ${v.n-1===1?'la banqueta':'las banquetas'})`:''}. <a href="https://viacargo.com.ar/cotizar-envio/" target="_blank" rel="noopener">Cotizar en Vía Cargo</a></small>`;
+      $('#envL').textContent='+ envío Vía Cargo '+rango(v.suc);
+      return {txt:`Envío por Vía Cargo a CP ${cpTxt} (${v.R.n.split(' (')[0]}): aprox. ${rango(v.suc)} a sucursal / ${rango(v.dom)} a domicilio`};
+    }
     const z=E.zonas[cpZona],r=[z.r[0]+ad,z.r[1]+ad];
     res.className='envres ok';
-    res.innerHTML=`<strong>Envío: ${rango(r)}</strong>${z.n}${g?`<br><em>Incluye ${fmt(E.adicional)} por medida grande.</em>`:''}${cpZona==='int'?'<br>Te confirmamos el valor exacto del transporte por WhatsApp.':''}`;
+    res.innerHTML=`<strong>Envío: ${rango(r)}</strong>${z.n} · lo llevamos nosotros${g?`<br><em>Incluye ${fmt(E.adicional)} por medida grande.</em>`:''}`;
     $('#envL').textContent='+ envío '+rango(r);
     return {txt:`Envío a CP ${cpTxt} (${z.n.split(' (')[0]}): ${rango(r)}`};
   }
@@ -616,6 +669,7 @@ window.VH={
   $('#cp').oninput=()=>{const v=$('#cp').value.trim();if(/\d{4}/.test(v)){cpTxt=v;cpZona=zonaDeCP(v);update(true)}};
 
   function update(fromSlider){
+    S.banq=Math.min(S.banq,maxBanq());if(S.tipo==='est')S.est=Math.min(S.est,maxEst());
     $('#banq').textContent=S.banq;$('#est').textContent=S.est;
     $('#sum').textContent=summary();tween($('#tot'),price());
     const env=envio();
@@ -629,8 +683,8 @@ window.VH={
     $('#go').href=V.wa?'https://wa.me/'+V.wa+'?text='+encodeURIComponent(l.join('\n')):'https://ig.me/m/herreriajjm';
     window.mueble3d&&window.mueble3d(fromSlider);
   }
-  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.banq=Math.max(0,Math.min(6,S.banq+ +b.dataset.d));update(false)});
-  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.est=Math.max(3,Math.min(7,S.est+ +b.dataset.e));update(false)});
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.banq=Math.max(0,Math.min(maxBanq(),S.banq+ +b.dataset.d));update(false)});
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.est=Math.max(2,Math.min(maxEst(),S.est+ +b.dataset.e));update(false)});
   const waL=t=>'https://wa.me/'+V.wa+'?text='+encodeURIComponent(t);
   document.getElementById('go3').href=waL('Hola JJM! Quiero consultar por un trabajo a medida.');
   document.getElementById('goCat').href=waL('Hola JJM! Busco algo que no está en el catálogo:');
@@ -651,7 +705,7 @@ window.VH={
   $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     $('#grid').querySelectorAll('.item').forEach(it=>it.hidden=!(b.dataset.c==='todos'||it.dataset.cat===b.dataset.c))};
   $('#grid').addEventListener('click',e=>{const c=e.target.closest('[data-cfg]');if(!c)return;const it=V.catalogo.find(x=>x.id===c.dataset.cfg);
-    Object.assign(S,it.m3d);render();document.getElementById('s3').scrollIntoView({behavior:calm?'auto':'smooth'})});
+    Object.assign(S,it.m3d);{const n=T();['L','W','H'].forEach(k=>{const o=n.dims[k];if(!o.includes(S[k]))S[k]=o.reduce((a,b)=>Math.abs(b-S[k])<Math.abs(a-S[k])?b:a)})}render();document.getElementById('s3').scrollIntoView({behavior:calm?'auto':'smooth'})});
   window.setThumb=(id,url)=>document.querySelectorAll(`img[data-th="${id}"]`).forEach(i=>{i.src=url;i.hidden=false;i.parentNode.querySelector('.load')?.remove()});
 
   /* ---------- videos ---------- */
@@ -814,9 +868,9 @@ function build(){
     const top=slab(L,th,W,[L/1.4,W/.9]); top.position.y=h0+th/2; woodG.add(top);
     if(S.tipo==='barra'&&S.base==='recta'){const f=slab(L-2*i-t*2,.035,.07,[L/1.4,.15]); f.position.set(0,.2+t/2+.02,z); woodG.add(f)}
     if(S.tipo==='barra'&&S.banq){
-      const n=S.banq, front=Math.ceil(n/2), back=n-front, sh=Math.min(.75,H-.3);
-      const row=(cnt,zs)=>{for(let k=0;k<cnt;k++){const xs=cnt===1?0:(-L/2+.3+(L-.6)*k/(cnt-1));stoolG.add(stool(xs,zs,sh))}};
-      row(front,W/2+.1); row(back,-W/2-.1);
+      const n=S.banq, front=Math.ceil(n/2), back=n-front, sh=Math.max(.26,Math.min(.75,H*.68)), ss=Math.min(.34,.14+sh*.3);
+      const row=(cnt,zs)=>{for(let k=0;k<cnt;k++){const xs=cnt===1?0:(-L/2+ss/2+(L-ss)*k/(cnt-1));stoolG.add(stool(xs,zs,sh,ss))}};
+      row(front,W/2+ss*.3); row(back,-W/2-ss*.3);
     }
   }
   g.add(...frame,woodG,stoolG);
@@ -894,10 +948,10 @@ const EXTRA={
     });
   }
 };
-function stool(x,z,h){
-  const g=new THREE.Group(), s=.34, t=.028, e=s/2-t/2, th=.045, arr=[];
+function stool(x,z,h,s=.34){
+  const g=new THREE.Group(), t=.028, e=s/2-t/2, th=.045, arr=[];
   [[-e,-e],[e,-e],[-e,e],[e,e]].forEach(([a,b])=>tube(arr,[a,0,b],[a,h-th,b],t));
-  [h-th-t,.24].forEach(y=>{[-e,e].forEach(b=>tube(arr,[-e+t/2,y,b],[e-t/2,y,b],t));[-e,e].forEach(a=>tube(arr,[a,y,-e+t/2],[a,y,e-t/2],t))});
+  [h-th-t,Math.min(.24,h*.4)].forEach(y=>{[-e,e].forEach(b=>tube(arr,[-e+t/2,y,b],[e-t/2,y,b],t));[-e,e].forEach(a=>tube(arr,[a,y,-e+t/2],[a,y,e-t/2],t))});
   g.add(...arr); const seat=slab(s+.03,th,s+.03,[.3,.4]); seat.position.y=h-th/2; g.add(seat);
   g.position.set(x,0,z); g.userData.home=new THREE.Vector3(x,0,z); return g;
 }
