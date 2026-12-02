@@ -139,7 +139,7 @@ footer{display:flex;justify-content:space-between;padding:26px 4vw;border-top:1p
 </section>
 
 <section class="lineas" id="lineas">
- <div class="cab rv"><h2>Cuatro líneas, un mismo fuego.</h2><p>Desde el volante suelto hasta el kit completo instalado en tu casa.</p></div>
+ <div class="cab rv"><h2>Cinco líneas, un mismo fuego.</h2><p>Desde el volante suelto hasta el kit completo instalado en tu casa.</p></div>
  <div class="grid">
   <article class="ln big rv"><img data-im="img/f16.jpg" alt="Elevador de acero inoxidable 304 terminado en espejo"><div><h3>Línea Fuegos de Oktubre</h3><p>Elevadores en acero inoxidable 304 terminado espejo. La que viaja a Europa.</p></div></article>
   <article class="ln rv"><img data-im="img/f1.jpg" alt="Elevador Línea Black en negro mate"><div><h3>Línea Black</h3><p>Hierro en negro mate, para parrilleros modernos.</p></div></article>
@@ -226,7 +226,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const cv=document.getElementById('c3d');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.4;
 const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.25,9.2);
 const inox=new THREE.MeshStandardMaterial({color:0xf2f4f6,metalness:1,roughness:.12});
