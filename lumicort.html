@@ -169,7 +169,7 @@ html.shot .hero{min-height:900px}
  .nums input{font-size:20px}
  .tot b{font-size:32px}
 }
-</style>
+.card{position:relative}.card .tag{position:absolute;top:12px;left:12px;background:#fff;color:#2e2737;font-weight:600;font-size:11px;font-style:normal;letter-spacing:.04em;padding:6px 10px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18)}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -253,14 +253,15 @@ const IM=window.IM;document.querySelectorAll('[data-im]').forEach(e=>e.src=IM[e.
 if(location.search.includes('shot'))document.documentElement.classList.add('shot');
 const PHONE='573014466404';
 const M=[
- {k:'blackout',n:'Enrollable Blackout',d:'Bloquea la luz al 100% y aísla el calor.',im:'img/w2.jpg',p:98000,f:'blackout'},
- {k:'sheer',n:'Sheer Elegance',d:'Franjas que regulan luz y privacidad.',im:'img/w3.jpg',p:145000,f:'sheer'},
- {k:'paneles',n:'Paneles japoneses',d:'Para ventanales de piso a techo.',im:'img/w4.jpg',p:165000,f:'screen'},
- {k:'romana',n:'Cortina romana',d:'Pliegues clásicos, renovados.',im:'img/w5.jpg',p:155000,f:'screen'},
- {k:'vertical',n:'Vertical',d:'Lamas que orientan la luz.',im:'img/w7.jpg',p:85000,f:'vertical'},
- {k:'screen',n:'Enrollable Screen',d:'Filtra el sol sin perder la vista.',im:'img/w9.jpg',p:115000,f:'screen'},
- {k:'telas',n:'Telas contemporáneas',d:'Velos y blackout en onda perfecta.',im:'img/w6.jpg',p:175000,f:'vertical'},
- {k:'pergola',n:'Pérgolas',d:'Enrollables premium para exteriores.',im:'img/w8.jpg',p:260000,f:'blackout'}];
+ {k:'blackout',n:'Blackout tradicional',d:'Bloquea por completo la luz solar y los rayos UV.',im:'img/w2.jpg',p:98000,f:'blackout',b:1},
+ {k:'sheer',n:'Sheer Elegance',d:'Franjas sólidas y translúcidas: gradúa luz y privacidad.',im:'img/w3.jpg',p:145000,f:'sheer',b:1},
+ {k:'tapaluz',n:'Blackout + tapaluz',d:'Versátil y elegante, en variedad de colores.',im:'img/w9.jpg',p:125000,f:'blackout'},
+ {k:'traslucida',n:'Enrollable traslúcida',d:'Deja pasar la luz e impide ver desde afuera.',im:'img/w1.jpg',p:90000,f:'screen'},
+ {k:'paneles',n:'Panel japonés',d:'Paneles de tela deslizantes para ventanales o dividir espacios.',im:'img/w4.jpg',p:165000,f:'screen'},
+ {k:'romana',n:'Romanas',d:'Se pliegan en secciones: apariencia limpia y ordenada.',im:'img/w5.jpg',p:155000,f:'screen'},
+ {k:'vertical',n:'Persianas verticales',d:'Lamas que giran y se deslizan para regular la luz.',im:'img/w7.jpg',p:85000,f:'vertical'},
+ {k:'velos',n:'Velos onda perfecta',d:'Velos translúcidos o blackout, elegancia en cada pliegue.',im:'img/w6.jpg',p:175000,f:'vertical'},
+ {k:'exterior',n:'Exteriores',d:'Aislamiento térmico y acústico para terrazas y balcones.',im:'img/w8.jpg',p:260000,f:'blackout'}];
 const FAB={
  blackout:{bg:'repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),linear-gradient(180deg,#463d50,#2e2737 92%,#221c29)',dark:.78},
  sheer:{bg:'repeating-linear-gradient(180deg,rgba(236,231,240,.96) 0 26px,rgba(236,231,240,.28) 26px 52px)',dark:.32},
@@ -281,7 +282,7 @@ paint();
 if(!document.documentElement.classList.contains('shot')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.v=0;paint();setTimeout(()=>{$('blind').classList.add('anim');S.v=46;paint();setTimeout(()=>$('blind').classList.remove('anim'),1700)},700)}
 else{S.v=38;paint()}
 /* productos */
-$('cards').innerHTML=M.map(m=>`<button class="card" data-k="${m.k}"><div class="im"><img src="${IM[m.im]||m.im}" alt="${m.n}" loading="lazy"></div><b>${m.n}</b><p>${m.d}</p><span class="go">Cotizar este modelo</span></button>`).join('');
+$('cards').innerHTML=M.map(m=>`<button class="card" data-k="${m.k}"><div class="im"><img src="${IM[m.im]||m.im}" alt="${m.n}" loading="lazy"></div><b>${m.n}</b>${m.b?'<i class="tag">Más pedido</i>':''}<p>${m.d}</p><span class="go">Cotizar este modelo</span></button>`).join('');
 $('mods').innerHTML=M.map(m=>`<button data-k="${m.k}" aria-label="${m.n}"><img src="${IM[m.im]||m.im}" alt="">${m.n}</button>`).join('');
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{S.mod=c.dataset.k;sync();calc();$('cotizar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 document.querySelectorAll('#mods button').forEach(b=>{b.type='button';b.onclick=()=>{S.mod=b.dataset.k;sync();calc()}});
